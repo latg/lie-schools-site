@@ -15,7 +15,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -m pip install 'boto3==1.40.76'
+      # Botocore's bundled CA list is old; certifi supplies current trusted roots.
+      - run: python -m pip install 'boto3==1.40.76' certifi
       - name: Reconcile gallery with Cloud.ru
         env:
           CLOUDRU_TENANT_ID: c9cefe40-9b59-4348-b4b2-7b63d329a9a0
