@@ -47,6 +47,24 @@ the URL from Pages settings and adjusts root-relative site links during
 the build. It stops with an error if `PHOTO_BASE_URL` is missing. The workflow
 does not upload photos to Cloud.ru.
 
+## Cloud.ru photo synchronization
+
+`Sync changed gallery photos` runs independently on pushes to `main`. It
+applies gallery additions, modifications, and deletions between the push's
+before and after commits. A failed sync makes that workflow fail, but does
+not prevent Pages deployment. Review its Actions log for the failed operation.
+The next push only applies its own changes.
+
+Run `Reconcile gallery photos` manually on `main` to compare the entire
+gallery with the bucket, upload missing or changed files, and delete remote
+gallery files absent from the repository. Other bucket objects are untouched.
+Do not run reconciliation concurrently with a push that changes photos.
+
+Both workflows need repository Actions secrets `CLOUDRU_KEY_ID` and
+`CLOUDRU_KEY_SECRET`. They preserve paths under `static/`, use the
+`bucket-lie-media` bucket and `STANDARD` storage, and use the same gallery
+selection as `build.sh`. When changing gallery selection, update both.
+
 The previous VPS deployment workflow has been retired.
 
 ## Check
